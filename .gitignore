@@ -1,0 +1,11 @@
+# 個人設定（含 github_user / vault_path，絕對私人）
+config.json
+
+# macOS
+.DS_Store
+
+# 編輯器
+*.swp
+*.swo
+.idea/
+.vscode/

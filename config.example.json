@@ -1,0 +1,6 @@
+{
+  "github_user": "your-github-username",
+  "vault_path": "/absolute/path/to/your/obsidian/vault",
+  "notes_subpath": "03_Resources/GitHub Stars",
+  "hub_filename": "toolbox.md"
+}

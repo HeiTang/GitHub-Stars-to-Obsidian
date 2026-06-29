@@ -1,0 +1,31 @@
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y \
+    bash jq gh git curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# bats for tests
+RUN git clone --depth 1 https://github.com/bats-core/bats-core.git /tmp/bats \
+    && /tmp/bats/install.sh /usr/local \
+    && rm -rf /tmp/bats
+
+WORKDIR /skill
+COPY .. /skill
+
+# 模擬 vault 結構
+RUN mkdir -p /tmp/fake-vault/03_Resources/GitHub\ Stars/repos
+RUN cat > /skill/config.json <<EOF
+{
+  "github_user": "test-user",
+  "vault_path": "/tmp/fake-vault",
+  "notes_subpath": "03_Resources/GitHub Stars",
+  "hub_filename": "toolbox.md"
+}
+EOF
+
+# Run preflight check + tests
+CMD bash /skill/scripts/check.sh; \
+    echo "---"; \
+    bats /skill/tests/
